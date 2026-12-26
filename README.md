@@ -6,7 +6,10 @@ GitHub Actions で自動ビルドされ、成果物の jar が Artifacts から�
 ## 使い方（最短）
 
 ```bash
-# 1. JDK 17 を用意（Forge 1.20.1 は Java 17 が必要）
+# 0. JDK 17 と Gradle 8.1.1 を用意（Forge 1.20.1 は Java 17 が必要）
+#    初回のみ、Gradle Wrapper を生成（gradlew が無い場合）:
+#    gradle wrapper --gradle-version 8.1.1
+# 1. JDK 17 を用意
 # 2. IDE 用の起動構成を生成（IntelliJ の場合）
 ./gradlew genIntellijRuns        # Eclipse は genEclipseRuns
 
@@ -41,7 +44,7 @@ GitHub Actions で自動ビルドされ、成果物の jar が Artifacts から�
 ├── build.gradle                 # Forge / ForgeGradle 設定
 ├── gradle.properties            # Mod 情報・バージョン（ここを編集）
 ├── settings.gradle
-├── gradlew / gradlew.bat        # Gradle Wrapper（Gradle 本体のインストール不要）
+├── gradlew / gradlew.bat        # Gradle Wrapper（`gradle wrapper` で生成。未生成ならこの行は無い）
 ├── src/main/java/...            # Mod のソースコード
 ├── src/main/resources/
 │   ├── META-INF/mods.toml       # Mod メタ情報（gradle.properties から展開）
